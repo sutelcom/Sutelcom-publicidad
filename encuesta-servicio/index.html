@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Encuesta de servicio · Sutelcom</title>
+<meta property="og:title" content="Encuesta de servicio · Sutelcom">
+<meta property="og:description" content="2 minutos. 100 % anónima. Cuéntenos su queja o sugerencia.">
+<style>
+:root{--bg:#E9ECE8;--panel:#F6F7F4;--fg:#18201C;--muted:#56615B;--line:#C9CFC9;--red:#C2362B;--green:#1E7448;
+--display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121815;--panel:#1A221E;--fg:#E7ECE8;--muted:#9AA79F;--line:#2E3933;--red:#E0544A;--green:#4FB57F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--panel:#1A221E;--fg:#E7ECE8;--muted:#9AA79F;--line:#2E3933;--red:#E0544A;--green:#4FB57F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 1.0625rem/1.55 var(--body);margin:0}
+.wrap{max-width:40rem;margin:0 auto;padding:2rem 16px 4rem}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(2rem,8vw,2.8rem)} h2{font-size:1.5rem;margin-top:2.2rem;color:var(--green)}
+.anon{margin:1rem 0 0;padding:.9rem 1rem;border-left:4px solid var(--green);background:var(--panel);border-radius:6px}
+fieldset{border:1px solid var(--line);background:var(--panel);border-radius:10px;margin:1rem 0 0;padding:1rem}
+legend{font-weight:600;padding:0 .3rem}
+.hint{color:var(--muted);font-size:.92rem;margin:.1rem 0 .6rem}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+.scale label{flex:1 1 0;min-width:2.6rem}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale span{display:block;text-align:center;padding:.65rem 0;border:1px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer;background:var(--bg)}
+.scale input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.scale input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-top:.3rem}
+.opts label{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0}
+.opts input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--green)}
+textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+textarea{min-height:5.5rem;resize:vertical}
+.req{color:var(--red)}
+button{margin-top:2rem;width:100%;font:700 1.3rem var(--display);text-transform:uppercase;letter-spacing:.04em;padding:1rem;border:0;border-radius:10px;background:var(--red);color:#fff;cursor:pointer}
+footer{margin-top:2rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="hint">Sutelcom · Servicios técnicos</p>
+<h1>Encuesta de servicio</h1>
+<p class="anon">🔒 <strong>Esta encuesta es anónima.</strong> No pedimos nombre, correo ni teléfono. Su opinión, incluidas las quejas, nos ayuda a mejorar. Toma unos 2 minutos.</p>
+
+<form action="https://formsubmit.co/paul@sutelcom.com" method="POST">
+<input type="hidden" name="_subject" value="Feedback anónimo - Servicio Sutelcom">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://publicidad.sutelcom.com/encuesta-servicio/gracias.html">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+<fieldset><legend>1. ¿Qué servicio recibió? <span class="req">*</span></legend>
+<div class="opts">
+<label><input type="radio" name="01_Servicio" value="Mantenimiento" required> Mantenimiento</label>
+<label><input type="radio" name="01_Servicio" value="Reparación o soporte"> Reparación o soporte</label>
+<label><input type="radio" name="01_Servicio" value="Instalación"> Instalación</label>
+<label><input type="radio" name="01_Servicio" value="Cotización o consultoría"> Cotización o consultoría</label>
+<label><input type="radio" name="01_Servicio" value="Otro"> Otro</label>
+</div></fieldset>
+
+<h2>2. Califique del 1 al 5</h2>
+<p class="hint">1 = muy malo · 5 = excelente</p>
+<div id="escalas"></div>
+
+<fieldset><legend>3. ¿Qué tan probable es que recomiende Sutelcom? <span class="req">*</span></legend>
+<div class="scale" id="nps"></div>
+<div class="ends"><span>0 · Nada probable</span><span>10 · Muy probable</span></div>
+</fieldset>
+
+<h2>4. Problemas</h2>
+<fieldset><legend>¿Tuvo algún problema con el servicio? <span class="req">*</span></legend>
+<div class="opts">
+<label><input type="radio" name="04_Hubo_problema" value="Sí" required> Sí</label>
+<label><input type="radio" name="04_Hubo_problema" value="No"> No</label>
+</div></fieldset>
+
+<fieldset><legend>Si hubo un problema, ¿de qué tipo? (opcional, puede marcar varios)</legend>
+<div class="opts">
+<label><input type="checkbox" name="05_Tipo_problema[]" value="Retraso"> Retraso</label>
+<label><input type="checkbox" name="05_Tipo_problema[]" value="Trabajo incompleto"> Trabajo incompleto</label>
+<label><input type="checkbox" name="05_Tipo_problema[]" value="Trato del personal"> Trato del personal</label>
+<label><input type="checkbox" name="05_Tipo_problema[]" value="Factura o precio"> Factura o precio</label>
+<label><input type="checkbox" name="05_Tipo_problema[]" value="Otro"> Otro</label>
+</div></fieldset>
+
+<h2>5. Su opinión</h2>
+<fieldset><legend>Cuéntenos la queja o el problema (opcional)</legend>
+<textarea name="06_Queja"></textarea></fieldset>
+<fieldset><legend>¿Qué podemos mejorar? (opcional)</legend>
+<textarea name="07_Mejoras"></textarea></fieldset>
+<fieldset><legend>¿Qué fue lo que más le gustó? (opcional)</legend>
+<textarea name="08_Lo_que_mas_gusto"></textarea></fieldset>
+
+<button type="submit">Enviar respuesta anónima</button>
+</form>
+<footer>Sutelcom · Ecuador y Florida</footer>
+</main>
+<script>
+const items=[
+ ["09_Calidad","Calidad del trabajo"],
+ ["10_Puntualidad","Puntualidad"],
+ ["11_Explicacion","Explicación de lo que se hizo"],
+ ["12_Precio","Relación entre precio y servicio"],
+ ["13_Resultado","Resultado final (equipos funcionando)"]];
+const box=document.getElementById("escalas");
+function scale(name,from,to){let h='';for(let i=from;i<=to;i++)h+=`<label><input type="radio" name="${name}" value="${i}" ${i===from?'required':''}><span>${i}</span></label>`;return h;}
+items.forEach(([n,t])=>{box.insertAdjacentHTML("beforeend",`<fieldset><legend>${t} <span class="req">*</span></legend><div class="scale">${scale(n,1,5)}</div><div class="ends"><span>1 · Muy malo</span><span>5 · Excelente</span></div></fieldset>`);});
+document.getElementById("nps").innerHTML=scale("14_Recomendacion_0a10",0,10);
+</script>
+</body>
+</html>
