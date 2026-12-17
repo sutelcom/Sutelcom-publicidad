@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Encuesta de servicio · Sutelcom</title>
 <meta property="og:title" content="Encuesta de servicio · Sutelcom">
-<meta property="og:description" content="2 minutos. 100 % anónima. Cuéntenos su queja o sugerencia.">
+<meta property="og:description" content="1 minuto. Anónima. Cuéntenos cómo le fue.">
 <style>
 :root{--bg:#E9ECE8;--panel:#F6F7F4;--fg:#18201C;--muted:#56615B;--line:#C9CFC9;--red:#C2362B;--green:#1E7448;
 --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,sans-serif}
@@ -35,13 +35,21 @@ textarea{min-height:5.5rem;resize:vertical}
 .req{color:var(--red)}
 button{margin-top:2rem;width:100%;font:700 1.3rem var(--display);text-transform:uppercase;letter-spacing:.04em;padding:1rem;border:0;border-radius:10px;background:var(--red);color:#fff;cursor:pointer}
 footer{margin-top:2rem;color:var(--muted);font-size:.85rem;text-align:center}
+
+  .carita{display:flex;gap:8px;justify-content:space-between}
+  .carita label{flex:1;text-align:center}
+  .carita input{position:absolute;opacity:0;pointer-events:none}
+  .carita span{display:block;padding:.7rem 0;border:1px solid var(--line);border-radius:8px;font-size:1.4rem;cursor:pointer;background:var(--bg)}
+  .carita input:checked+span{background:var(--green);border-color:var(--green)}
+  #problema{display:none;margin-top:1rem}
+  fieldset:has(#si:checked) #problema{display:block}
 </style>
 </head>
 <body>
 <main class="wrap">
 <p class="hint">Sutelcom · Servicios técnicos</p>
-<h1>Encuesta de servicio</h1>
-<p class="anon">🔒 <strong>Esta encuesta es anónima.</strong> No pedimos nombre, correo ni teléfono. Su opinión, incluidas las quejas, nos ayuda a mejorar. Toma unos 2 minutos.</p>
+<h1>¿Cómo le fue con nosotros?</h1>
+<p class="anon">🔒 <strong>Anónima.</strong> No pedimos nombre, correo ni teléfono. Solo toma 1 minuto.</p>
 
 <form action="https://formsubmit.co/paul@sutelcom.com" method="POST">
 <input type="hidden" name="_subject" value="Feedback anónimo - Servicio Sutelcom">
@@ -53,60 +61,46 @@ footer{margin-top:2rem;color:var(--muted);font-size:.85rem;text-align:center}
 <fieldset><legend>1. ¿Qué servicio recibió? <span class="req">*</span></legend>
 <div class="opts">
 <label><input type="radio" name="01_Servicio" value="Mantenimiento" required> Mantenimiento</label>
-<label><input type="radio" name="01_Servicio" value="Reparación o soporte"> Reparación o soporte</label>
+<label><input type="radio" name="01_Servicio" value="Reparación"> Reparación</label>
 <label><input type="radio" name="01_Servicio" value="Instalación"> Instalación</label>
 <label><input type="radio" name="01_Servicio" value="Cotización o consultoría"> Cotización o consultoría</label>
 <label><input type="radio" name="01_Servicio" value="Otro"> Otro</label>
 </div></fieldset>
 
-<h2>2. Califique del 1 al 5</h2>
-<p class="hint">1 = muy malo · 5 = excelente</p>
-<div id="escalas"></div>
+<fieldset><legend>2. En general, ¿qué tan satisfecho quedó? <span class="req">*</span></legend>
+<div class="carita"><label><input type="radio" name="02_Satisfaccion" value="1" required><span>😠</span></label><label><input type="radio" name="02_Satisfaccion" value="2"><span>🙁</span></label><label><input type="radio" name="02_Satisfaccion" value="3"><span>😐</span></label><label><input type="radio" name="02_Satisfaccion" value="4"><span>🙂</span></label><label><input type="radio" name="02_Satisfaccion" value="5"><span>😄</span></label></div>
+<div class="ends"><span>Muy insatisfecho</span><span>Muy satisfecho</span></div>
+</fieldset>
 
-<fieldset><legend>3. ¿Qué tan probable es que recomiende Sutelcom? <span class="req">*</span></legend>
-<div class="scale" id="nps"></div>
+<fieldset><legend>3. ¿Qué tan probable es que nos recomiende? <span class="req">*</span></legend>
+<div class="scale"><label><input type="radio" name="03_Recomendacion_0a10" value="0" required><span>0</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="1"><span>1</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="2"><span>2</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="3"><span>3</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="4"><span>4</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="5"><span>5</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="6"><span>6</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="7"><span>7</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="8"><span>8</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="9"><span>9</span></label><label><input type="radio" name="03_Recomendacion_0a10" value="10"><span>10</span></label></div>
 <div class="ends"><span>0 · Nada probable</span><span>10 · Muy probable</span></div>
 </fieldset>
 
-<h2>4. Problemas</h2>
-<fieldset><legend>¿Tuvo algún problema con el servicio? <span class="req">*</span></legend>
+<fieldset><legend>4. ¿Tuvo algún problema? <span class="req">*</span></legend>
 <div class="opts">
-<label><input type="radio" name="04_Hubo_problema" value="Sí" required> Sí</label>
-<label><input type="radio" name="04_Hubo_problema" value="No"> No</label>
-</div></fieldset>
-
-<fieldset><legend>Si hubo un problema, ¿de qué tipo? (opcional, puede marcar varios)</legend>
+<label><input type="radio" name="04_Hubo_problema" value="Sí" required id="si"> Sí</label>
+<label><input type="radio" name="04_Hubo_problema" value="No" id="no"> No</label>
+</div>
+<div id="problema">
+<p class="hint">¿De qué tipo?</p>
 <div class="opts">
 <label><input type="checkbox" name="05_Tipo_problema[]" value="Retraso"> Retraso</label>
 <label><input type="checkbox" name="05_Tipo_problema[]" value="Trabajo incompleto"> Trabajo incompleto</label>
 <label><input type="checkbox" name="05_Tipo_problema[]" value="Trato del personal"> Trato del personal</label>
 <label><input type="checkbox" name="05_Tipo_problema[]" value="Factura o precio"> Factura o precio</label>
 <label><input type="checkbox" name="05_Tipo_problema[]" value="Otro"> Otro</label>
-</div></fieldset>
+</div></div>
+</fieldset>
 
-<h2>5. Su opinión</h2>
-<fieldset><legend>Cuéntenos la queja o el problema (opcional)</legend>
-<textarea name="06_Queja"></textarea></fieldset>
-<fieldset><legend>¿Qué podemos mejorar? (opcional)</legend>
-<textarea name="07_Mejoras"></textarea></fieldset>
-<fieldset><legend>¿Qué fue lo que más le gustó? (opcional)</legend>
-<textarea name="08_Lo_que_mas_gusto"></textarea></fieldset>
+<fieldset><legend>5. ¿Qué debemos mejorar? (opcional)</legend>
+<p class="hint">Ej.: avisar antes de llegar, explicar mejor la factura.</p>
+<textarea name="06_Mejora"></textarea></fieldset>
 
-<button type="submit">Enviar respuesta anónima</button>
+<button type="submit">Enviar</button>
 </form>
 <footer>Sutelcom · Ecuador y Florida</footer>
 </main>
-<script>
-const items=[
- ["09_Calidad","Calidad del trabajo"],
- ["10_Puntualidad","Puntualidad"],
- ["11_Explicacion","Explicación de lo que se hizo"],
- ["12_Precio","Relación entre precio y servicio"],
- ["13_Resultado","Resultado final (equipos funcionando)"]];
-const box=document.getElementById("escalas");
-function scale(name,from,to){let h='';for(let i=from;i<=to;i++)h+=`<label><input type="radio" name="${name}" value="${i}" ${i===from?'required':''}><span>${i}</span></label>`;return h;}
-items.forEach(([n,t])=>{box.insertAdjacentHTML("beforeend",`<fieldset><legend>${t} <span class="req">*</span></legend><div class="scale">${scale(n,1,5)}</div><div class="ends"><span>1 · Muy malo</span><span>5 · Excelente</span></div></fieldset>`);});
-document.getElementById("nps").innerHTML=scale("14_Recomendacion_0a10",0,10);
-</script>
+
 </body>
 </html>
